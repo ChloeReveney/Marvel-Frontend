@@ -45,6 +45,7 @@ const Characters = ({ favorite, setFavorite }) => {
         <>
           <main className="character">
             <div className="container">
+              <h1>Personnages de l'univers Marvel</h1>
               <section className="search">
                 <input
                   type="text"
@@ -103,7 +104,17 @@ const Characters = ({ favorite, setFavorite }) => {
               </section>
               <div className="pages">
                 {pagination(data.count).map((pageNumber, index) => {
-                  return <button key={index}>{pageNumber}</button>;
+                  return (
+                    <button
+                      key={index}
+                      onClick={() => {
+                        setPage(pageNumber);
+                        window.scrollTo({ top: 0 });
+                      }}
+                    >
+                      {pageNumber}
+                    </button>
+                  );
                 })}
               </div>
             </div>

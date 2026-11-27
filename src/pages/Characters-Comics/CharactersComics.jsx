@@ -1,7 +1,7 @@
 import axios from "axios";
 import { useState, useEffect } from "react";
 import Cookies from "js-cookie";
-import { useParams } from "react-router-dom";
+import { useParams, useLocation, useNavigate, Link } from "react-router-dom";
 import comics from "../../assets/marvel-comics.jpg";
 import { FaHeart } from "react-icons/fa6";
 import "./charactersComics.css";
@@ -31,43 +31,56 @@ const CharactersComics = ({ favorite, setFavorite }) => {
         <>
           <main className="character-comics">
             <div className="container">
-              {data.comics.map((element, index) => {
-                return (
-                  <article key={index}>
-                    {element.thumbnail.path +
-                      "." +
-                      element.thumbnail.extension !==
-                    "http://i.annihil.us/u/prod/marvel/i/mg/b/40/image_not_available.jpg" ? (
-                      <img
-                        src={
-                          element.thumbnail.path +
-                          "." +
-                          element.thumbnail.extension
-                        }
-                        alt="image du héros"
-                      />
-                    ) : (
-                      <img src={comics} alt="image d'un comics" />
-                    )}
-                    <div className="article-text">
-                      <button
-                        onClick={() => {
-                          setFavorite(favorite);
-                          Cookies.set("favorite", element._id, {
-                            expires: 14,
-                          });
-                          // console.log(favorite);
-                        }}
-                        className="heart"
-                      >
-                        Ajouter à mes favoris <FaHeart />
-                      </button>
-                      <h2>{element.title}</h2>
-                      {element.description && <p>{element.description}</p>}
-                    </div>
-                  </article>
-                );
-              })}
+              <section>
+                {data.comics.map((element, index) => {
+                  return data.comics.length > 0 ? (
+                    <article key={index}>
+                      {element.thumbnail.path +
+                        "." +
+                        element.thumbnail.extension !==
+                      "http://i.annihil.us/u/prod/marvel/i/mg/b/40/image_not_available.jpg" ? (
+                        <img
+                          src={
+                            element.thumbnail.path +
+                            "." +
+                            element.thumbnail.extension
+                          }
+                          alt="image du héros"
+                        />
+                      ) : (
+                        <img src={comics} alt="image d'un comics" />
+                      )}
+                      <div className="article-text">
+                        <button
+                          onClick={() => {
+                            setFavorite(favorite);
+                            Cookies.set("favorite", element._id, {
+                              expires: 14,
+                            });
+                          }}
+                          className="heart"
+                        >
+                          Ajouter à mes favoris <FaHeart />
+                        </button>
+                        <h2>{element.title}</h2>
+                        {element.description && (
+                          <p>{element.description.slice(0, 300) + "..."}</p>
+                        )}
+                      </div>
+                    </article>
+                  ) : (
+                    <p>
+                      Oups, apparemment ce personnage n'apparait dans aucun
+                      comics !
+                    </p>
+                  );
+                })}
+              </section>
+              <div>
+                <Link to="/characters">
+                  <button>Revenir aux personnages</button>
+                </Link>
+              </div>
             </div>
           </main>
         </>

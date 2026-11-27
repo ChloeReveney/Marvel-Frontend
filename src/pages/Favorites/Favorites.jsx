@@ -8,10 +8,7 @@ const Favorites = ({ favorite }) => {
     <>
       <main className="fav">
         <div className="container">
-          <h1>
-            Mes Favoris
-            {console.log(favorite)}
-          </h1>
+          <h1>Mes Favoris</h1>
         </div>
       </main>
     </>

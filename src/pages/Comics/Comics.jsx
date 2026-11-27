@@ -44,6 +44,7 @@ const Comics = ({ favorite, setFavorite }) => {
         <>
           <main className="comics">
             <div className="container">
+              <h1>Comics Marvel</h1>
               <section className="search">
                 <input
                   type="text"
@@ -91,7 +92,9 @@ const Comics = ({ favorite, setFavorite }) => {
                           Ajouter à mes favoris <FaHeart />
                         </button>
                         <h2>{element.title}</h2>
-                        {element.description && <p>{element.description}</p>}
+                        {element.description && (
+                          <p>{element.description.slice(0, 300) + "..."}</p>
+                        )}
                       </div>
                     </article>
                   );
@@ -105,6 +108,7 @@ const Comics = ({ favorite, setFavorite }) => {
                         key={index}
                         onClick={() => {
                           setPage(pageNumber);
+                          window.scrollTo({ top: 0 });
                         }}
                       >
                         {pageNumber}

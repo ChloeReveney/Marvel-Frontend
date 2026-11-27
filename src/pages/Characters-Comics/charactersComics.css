@@ -1,4 +1,4 @@
-.character-comics .container {
+.character-comics .container > section {
   display: flex;
   flex-wrap: wrap;
   gap: 40px;
@@ -13,12 +13,37 @@
   margin-bottom: 20px;
   display: flex;
   gap: 15px;
-  width: 330px;
-  height: 270px;
+  width: 450px;
+  height: 300px;
 }
 .article-text h2 {
   font-size: 20px;
   margin-bottom: 10px;
   padding-top: 10px;
   color: black;
+}
+.character-comics .heart {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background-color: #ee161e;
+  color: #ffffff;
+  border-radius: 20px;
+  height: 30px;
+  width: 170px;
+}
+.comics .container > p {
+  color: #ffffff;
+}
+.character-comics .container > div {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+.character-comics .container > div button {
+  border-radius: 50%;
+  height: 50px;
+  width: 180px;
+  background-color: #ee161e;
+  color: #ffffff;
 }
