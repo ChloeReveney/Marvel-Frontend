@@ -1,9 +1,12 @@
 import axios from "axios";
 import { useState, useEffect } from "react";
+import Cookies from "js-cookie";
 import comics from "../../assets/marvel-comics.jpg";
+import { FaSearch } from "react-icons/fa";
+import { FaHeart } from "react-icons/fa6";
 import "./comics.css";
 
-const Comics = () => {
+const Comics = ({ favorite, setFavorite }) => {
   const [isLoading, setIsLoading] = useState(true);
   const [data, setData] = useState(null);
   const [title, setTitle] = useState("");
@@ -51,6 +54,7 @@ const Comics = () => {
                   placeholder="Rechercher un comics"
                   className="search-input"
                 />
+                <FaSearch className="search-icon" />
               </section>
               <section className="comics-details">
                 {data.results.map((element, index) => {
@@ -72,6 +76,20 @@ const Comics = () => {
                         <img src={comics} alt="image d'un comics" />
                       )}
                       <div className="article-text">
+                        <button
+                          onClick={() => {
+                            const copy = [...favorite];
+                            copy.push(
+                              Cookies.set("favorite", JSON.stringify(element), {
+                                expires: 14,
+                              }),
+                            );
+                            setFavorite(copy);
+                          }}
+                          className="heart"
+                        >
+                          Ajouter à mes favoris <FaHeart />
+                        </button>
                         <h2>{element.title}</h2>
                         {element.description && <p>{element.description}</p>}
                       </div>

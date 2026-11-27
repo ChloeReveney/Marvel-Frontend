@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import logo from "../../assets/logo-marvel.png";
+import { FaHeart } from "react-icons/fa6";
 import "./header.css";
 
 const Header = () => {
@@ -17,7 +18,11 @@ const Header = () => {
             <Link to="/comics">
               <button>Comics</button>
             </Link>
-            <button>Favoris</button>
+            <Link to="/favorites">
+              <button>
+                Favoris <FaHeart />
+              </button>
+            </Link>
           </menu>
         </div>
       </header>

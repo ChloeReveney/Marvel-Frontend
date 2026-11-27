@@ -4,7 +4,7 @@
   border-radius: 5px;
   margin-bottom: 50px;
   margin-top: 30px;
-  padding-left: 10px;
+  padding-left: 40px;
 }
 .character article img {
   width: 200px;
@@ -50,4 +50,14 @@
   background-color: #ee161e;
   color: #ffffff;
   font-weight: bold;
+}
+.search {
+  position: relative;
+}
+.search-icon {
+  height: 25px;
+  color: #ee161e;
+  position: absolute;
+  top: 35px;
+  left: 15px;
 }

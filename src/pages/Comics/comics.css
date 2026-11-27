@@ -4,7 +4,7 @@
   border-radius: 5px;
   margin-bottom: 50px;
   margin-top: 30px;
-  padding-left: 10px;
+  padding-left: 40px;
 }
 .comics .container .comics-details {
   display: flex;
@@ -16,12 +16,18 @@
   border: solid 2px #ee161e;
   border-radius: 10px;
   background-color: #ffffff;
-  color: #ee161e;
+  color: grey;
   margin-bottom: 20px;
   display: flex;
   gap: 15px;
-  width: 330px;
-  height: 270px;
+  width: 450px;
+  height: 300px;
+}
+.article-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
 }
 .article-text h2 {
   font-size: 20px;
@@ -42,4 +48,23 @@
   background-color: #ee161e;
   color: #ffffff;
   font-weight: bold;
+}
+.search {
+  position: relative;
+}
+.search-icon {
+  height: 25px;
+  color: #ee161e;
+  position: absolute;
+  top: 35px;
+  left: 15px;
+}
+.heart {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background-color: #ee161e;
+  color: #ffffff;
+  margin-bottom: 10px;
+  border-radius: 20px;
 }

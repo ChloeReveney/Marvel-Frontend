@@ -1,10 +1,12 @@
 import axios from "axios";
 import { useState, useEffect } from "react";
+import Cookies from "js-cookie";
 import { useParams } from "react-router-dom";
 import comics from "../../assets/marvel-comics.jpg";
+import { FaHeart } from "react-icons/fa6";
 import "./charactersComics.css";
 
-const CharactersComics = () => {
+const CharactersComics = ({ favorite, setFavorite }) => {
   const [isLoading, setIsLoading] = useState(true);
   const [data, setData] = useState(null);
   const { id } = useParams();
@@ -48,6 +50,18 @@ const CharactersComics = () => {
                       <img src={comics} alt="image d'un comics" />
                     )}
                     <div className="article-text">
+                      <button
+                        onClick={() => {
+                          setFavorite(favorite);
+                          Cookies.set("favorite", element._id, {
+                            expires: 14,
+                          });
+                          // console.log(favorite);
+                        }}
+                        className="heart"
+                      >
+                        Ajouter à mes favoris <FaHeart />
+                      </button>
                       <h2>{element.title}</h2>
                       {element.description && <p>{element.description}</p>}
                     </div>

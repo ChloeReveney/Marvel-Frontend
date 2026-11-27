@@ -1,10 +1,13 @@
 import axios from "axios";
 import { useState, useEffect } from "react";
+import Cookies from "js-cookie";
 import { Link } from "react-router-dom";
 import heroes from "../../assets/marvel_hero.webp";
+import { FaHeart } from "react-icons/fa6";
+import { FaSearch } from "react-icons/fa";
 import "./characters.css";
 
-const Characters = () => {
+const Characters = ({ favorite, setFavorite }) => {
   const [isLoading, setIsLoading] = useState(true);
   const [data, setData] = useState(null);
   const [name, setName] = useState("");
@@ -52,6 +55,7 @@ const Characters = () => {
                   placeholder="Rechercher un personnage"
                   className="search-input"
                 />
+                <FaSearch className="search-icon" />
               </section>
               <section className="heroes">
                 {data.results.map((element, index) => {
@@ -77,6 +81,18 @@ const Characters = () => {
                           <img src={heroes} alt="héros marvel" />
                         )}
                         <div className="article-text">
+                          <button
+                            onClick={() => {
+                              setFavorite(favorite);
+                              Cookies.set("favorite", element._id, {
+                                expires: 14,
+                              });
+                              console.log(favorite);
+                            }}
+                            className="heart"
+                          >
+                            Ajouter à mes favoris <FaHeart />
+                          </button>
                           <h2>{element.name}</h2>
                           {element.description && <p>{element.description}</p>}
                         </div>
@@ -87,7 +103,6 @@ const Characters = () => {
               </section>
               <div className="pages">
                 {pagination(data.count).map((pageNumber, index) => {
-                  console.log(pageNumber);
                   return <button key={index}>{pageNumber}</button>;
                 })}
               </div>
