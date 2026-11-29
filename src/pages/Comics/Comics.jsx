@@ -1,6 +1,5 @@
 import axios from "axios";
 import { useState, useEffect } from "react";
-import Cookies from "js-cookie";
 import comics from "../../assets/marvel-comics.jpg";
 import { FaSearch } from "react-icons/fa";
 import { FaHeart } from "react-icons/fa6";
@@ -26,6 +25,13 @@ const Comics = ({ favorite, setFavorite }) => {
     };
     fetchData();
   }, [title, page]);
+
+  const addToFavorites = (el) => {
+    const alreadyIn = favorite.some((fav) => fav._id === el._id);
+    if (!alreadyIn) {
+      setFavorite([...favorite, el]);
+    }
+  };
 
   const pagination = (count) => {
     const tab = [];
@@ -59,6 +65,9 @@ const Comics = ({ favorite, setFavorite }) => {
               </section>
               <section className="comics-details">
                 {data.results.map((element, index) => {
+                  const isHeroFavorite = favorite.some(
+                    (fav) => fav._id === element._id,
+                  );
                   return (
                     <article key={index}>
                       {element.thumbnail.path +
@@ -78,16 +87,13 @@ const Comics = ({ favorite, setFavorite }) => {
                       )}
                       <div className="article-text">
                         <button
-                          onClick={() => {
-                            const copy = [...favorite];
-                            copy.push(
-                              Cookies.set("favorite", JSON.stringify(element), {
-                                expires: 14,
-                              }),
-                            );
-                            setFavorite(copy);
+                          onClick={(event) => {
+                            event.preventDefault();
+                            event.stopPropagation();
+                            addToFavorites(element);
                           }}
                           className="heart"
+                          style={{ display: isHeroFavorite && "none" }}
                         >
                           Ajouter à mes favoris <FaHeart />
                         </button>

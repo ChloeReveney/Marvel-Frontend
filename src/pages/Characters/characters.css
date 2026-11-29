@@ -60,9 +60,6 @@
   color: #ffffff;
   font-weight: bold;
 }
-.search {
-  position: relative;
-}
 .search-icon {
   height: 25px;
   color: #ee161e;
@@ -70,10 +67,9 @@
   left: 15px;
 }
 .character .heart {
-  position: absolute;
-  position: sticky;
-  top: 10px;
-  right: -10px;
+  position: relative;
+  top: -20px;
+  right: -30px;
   background-color: #ee161e;
   color: #ffffff;
   border-radius: 20px;

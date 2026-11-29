@@ -1,6 +1,5 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import Cookies from "js-cookie";
 import "./App.css";
 import Header from "./components/Header/Header";
 import Home from "./pages/Home/Home";
@@ -11,7 +10,14 @@ import Comics from "./pages/Comics/Comics";
 import Favorites from "./pages/Favorites/Favorites";
 
 function App() {
-  const [favorite, setFavorite] = useState([Cookies.get("favorite") || null]);
+  const [favorite, setFavorite] = useState(() => {
+    const savedFav = localStorage.getItem("mesFavoris");
+    return savedFav ? JSON.parse(savedFav) : [];
+  });
+
+  useEffect(() => {
+    localStorage.setItem("mesFavoris", JSON.stringify(favorite));
+  }, [favorite]);
 
   return (
     <>

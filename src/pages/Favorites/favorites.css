@@ -5,3 +5,33 @@
   margin-bottom: 50px;
   text-align: center;
 }
+.fav article img {
+  width: 200px;
+  height: 200px;
+  border-radius: 30px;
+  object-fit: contain;
+  padding: 15px;
+}
+.fav .container > section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  margin-bottom: 30px;
+}
+.fav article {
+  border: solid 2px #ee161e;
+  border-radius: 10px;
+  background-color: #ffffff;
+  color: #ee161e;
+  margin-bottom: 20px;
+  display: flex;
+  gap: 15px;
+  width: 450px;
+  height: 300px;
+}
+.article-text h2 {
+  font-size: 20px;
+  color: black;
+  margin-bottom: 10px;
+  padding-top: 10px;
+}

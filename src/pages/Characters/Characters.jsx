@@ -1,6 +1,5 @@
 import axios from "axios";
 import { useState, useEffect } from "react";
-import Cookies from "js-cookie";
 import { Link } from "react-router-dom";
 import heroes from "../../assets/marvel_hero.webp";
 import { FaHeart } from "react-icons/fa6";
@@ -27,6 +26,13 @@ const Characters = ({ favorite, setFavorite }) => {
     };
     fetchData();
   }, [name, page]);
+
+  const addToFavorites = (el) => {
+    const alreadyIn = favorite.some((fav) => fav._id === el._id);
+    if (!alreadyIn) {
+      setFavorite([...favorite, el]);
+    }
+  };
 
   const pagination = (count) => {
     const tab = [];
@@ -60,12 +66,16 @@ const Characters = ({ favorite, setFavorite }) => {
               </section>
               <section className="heroes">
                 {data.results.map((element, index) => {
+                  const isHeroFavorite = favorite.some(
+                    (fav) => fav._id === element._id,
+                  );
                   return (
                     <Link
                       to={`/comics/character/${element._id}`}
                       style={{ textDecoration: "none" }}
+                      key={index}
                     >
-                      <article key={index}>
+                      <article>
                         {element.thumbnail.path +
                           "." +
                           element.thumbnail.extension !==
@@ -83,14 +93,13 @@ const Characters = ({ favorite, setFavorite }) => {
                         )}
                         <div className="article-text">
                           <button
-                            onClick={() => {
-                              setFavorite(favorite);
-                              Cookies.set("favorite", element._id, {
-                                expires: 14,
-                              });
-                              console.log(favorite);
+                            onClick={(event) => {
+                              event.preventDefault();
+                              event.stopPropagation();
+                              addToFavorites(element);
                             }}
                             className="heart"
+                            style={{ display: isHeroFavorite && "none" }}
                           >
                             Ajouter à mes favoris <FaHeart />
                           </button>

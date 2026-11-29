@@ -1,6 +1,5 @@
 import axios from "axios";
 import { useState, useEffect } from "react";
-import Cookies from "js-cookie";
 import { useParams, useLocation, useNavigate, Link } from "react-router-dom";
 import comics from "../../assets/marvel-comics.jpg";
 import { FaHeart } from "react-icons/fa6";
@@ -23,6 +22,13 @@ const CharactersComics = ({ favorite, setFavorite }) => {
     fetchData();
   }, []);
 
+  const addToFavorites = (el) => {
+    const alreadyIn = favorite.some((fav) => fav._id === el._id);
+    if (!alreadyIn) {
+      setFavorite([...favorite, el]);
+    }
+  };
+
   return (
     <>
       {isLoading ? (
@@ -33,6 +39,9 @@ const CharactersComics = ({ favorite, setFavorite }) => {
             <div className="container">
               <section>
                 {data.comics.map((element, index) => {
+                  const isHeroFavorite = favorite.some(
+                    (fav) => fav._id === element._id,
+                  );
                   return data.comics.length > 0 ? (
                     <article key={index}>
                       {element.thumbnail.path +
@@ -52,13 +61,13 @@ const CharactersComics = ({ favorite, setFavorite }) => {
                       )}
                       <div className="article-text">
                         <button
-                          onClick={() => {
-                            setFavorite(favorite);
-                            Cookies.set("favorite", element._id, {
-                              expires: 14,
-                            });
+                          onClick={(event) => {
+                            event.preventDefault();
+                            event.stopPropagation();
+                            addToFavorites(element);
                           }}
                           className="heart"
+                          style={{ display: isHeroFavorite && "none" }}
                         >
                           Ajouter à mes favoris <FaHeart />
                         </button>
